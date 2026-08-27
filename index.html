@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Brainrot Go, a location-based creature-collecting game by Shmock Studios.">
+<title>Brainrot Go — Shmock Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;800&display=swap">
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --paper-raised: #ffffff;
+    --ink: #1b2430;
+    --ink-soft: #4a5568;
+    --ink-faint: #7c8797;
+    --line: #dde2e8;
+    --accent: #208aef;
+    --accent-ink: #0f5fb0;
+    --accent-wash: #e8f2fe;
+    --notice-bg: #fff6e5;
+    --notice-line: #f0c86b;
+    --notice-ink: #6b4d06;
+    --shadow: 0 1px 2px rgba(27, 36, 48, 0.04), 0 8px 24px rgba(27, 36, 48, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181e;
+      --paper-raised: #1b2029;
+      --ink: #e8ecf2;
+      --ink-soft: #aeb8c4;
+      --ink-faint: #7c8797;
+      --line: #2b323e;
+      --accent: #5aa9f5;
+      --accent-ink: #8cc4fa;
+      --accent-wash: #1c2a3d;
+      --notice-bg: #2b2410;
+      --notice-line: #7a5f18;
+      --notice-ink: #f0cd7a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #14181e;
+    --paper-raised: #1b2029;
+    --ink: #e8ecf2;
+    --ink-soft: #aeb8c4;
+    --ink-faint: #7c8797;
+    --line: #2b323e;
+    --accent: #5aa9f5;
+    --accent-ink: #8cc4fa;
+    --accent-wash: #1c2a3d;
+    --notice-bg: #2b2410;
+    --notice-line: #7a5f18;
+    --notice-ink: #f0cd7a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 20px 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet { max-width: 700px; margin: 0 auto; }
+  /* Georgia carries no Hebrew glyphs, so the RTL pane would silently fall back to a
+     system sans and read as a different document. Frank Ruhl Libre is the standard
+     Hebrew text serif and sits naturally beside Georgia. */
+  .sheet[dir="rtl"],
+  .sheet[dir="rtl"] h1,
+  .sheet[dir="rtl"] h2,
+  .sheet[dir="rtl"] .eyebrow,
+  .sheet[dir="rtl"] .subline,
+  .sheet[dir="rtl"] .notice,
+  .sheet[dir="rtl"] .toc,
+  .sheet[dir="rtl"] .part-lede,
+  .sheet[dir="rtl"] footer {
+    font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", "Arial Hebrew", Georgia, serif;
+  }
+
+  .langbar {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    padding: 12px 0;
+    background: var(--paper);
+    z-index: 5;
+  }
+  .langbar button {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .langbar button[aria-pressed="true"] {
+    background: var(--accent-wash);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .langbar button:focus-visible, .toc a:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .eyebrow {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin: 0 0 10px;
+  }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; }
+
+  h1 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: clamp(30px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    margin: 0 0 8px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .subline {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin: 0 0 36px;
+  }
+
+  .notice {
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 40px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--notice-ink);
+  }
+  .notice p { margin: 0; }
+
+  .lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 44px; }
+
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 .num {
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p { margin: 0 0 14px; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  a { color: var(--accent-ink); }
+
+  .part {
+    margin: 56px 0 30px;
+    padding-top: 36px;
+    border-top: 3px solid var(--accent);
+  }
+  .part .eyebrow { margin-bottom: 6px; }
+  .part h1 { font-size: clamp(22px, 4vw, 28px); margin-bottom: 4px; }
+
+  .part-lede {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a { color: var(--ink-faint); text-decoration: none; }
+  .toc a:hover { color: var(--accent-ink); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="eyebrow">Shmock Studios</p>
+  <h1>Brainrot Go</h1>
+  <p class="lede">A location-based creature-collecting game. Walk around, find brainrot near you, catch it.</p>
+  <section>
+    <h2>Legal</h2>
+    <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms &amp; Conditions</a></p>
+    <p>Both are available in English and Hebrew, and are the same text shown inside the app.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p><a href="mailto:gckgamedev@gmail.com">gckgamedev@gmail.com</a></p>
+  </section>
+  <footer>Brainrot Go — Shmock Studios</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Brainrot Go Terms &amp; Conditions.">
+<title>Terms &amp; Conditions — Brainrot Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;800&display=swap">
+<style>
+  :root {
+    --paper: #f6f7f9;
+    --paper-raised: #ffffff;
+    --ink: #1b2430;
+    --ink-soft: #4a5568;
+    --ink-faint: #7c8797;
+    --line: #dde2e8;
+    --accent: #208aef;
+    --accent-ink: #0f5fb0;
+    --accent-wash: #e8f2fe;
+    --notice-bg: #fff6e5;
+    --notice-line: #f0c86b;
+    --notice-ink: #6b4d06;
+    --shadow: 0 1px 2px rgba(27, 36, 48, 0.04), 0 8px 24px rgba(27, 36, 48, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181e;
+      --paper-raised: #1b2029;
+      --ink: #e8ecf2;
+      --ink-soft: #aeb8c4;
+      --ink-faint: #7c8797;
+      --line: #2b323e;
+      --accent: #5aa9f5;
+      --accent-ink: #8cc4fa;
+      --accent-wash: #1c2a3d;
+      --notice-bg: #2b2410;
+      --notice-line: #7a5f18;
+      --notice-ink: #f0cd7a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #14181e;
+    --paper-raised: #1b2029;
+    --ink: #e8ecf2;
+    --ink-soft: #aeb8c4;
+    --ink-faint: #7c8797;
+    --line: #2b323e;
+    --accent: #5aa9f5;
+    --accent-ink: #8cc4fa;
+    --accent-wash: #1c2a3d;
+    --notice-bg: #2b2410;
+    --notice-line: #7a5f18;
+    --notice-ink: #f0cd7a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 20px 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet { max-width: 700px; margin: 0 auto; }
+  /* Georgia carries no Hebrew glyphs, so the RTL pane would silently fall back to a
+     system sans and read as a different document. Frank Ruhl Libre is the standard
+     Hebrew text serif and sits naturally beside Georgia. */
+  .sheet[dir="rtl"],
+  .sheet[dir="rtl"] h1,
+  .sheet[dir="rtl"] h2,
+  .sheet[dir="rtl"] .eyebrow,
+  .sheet[dir="rtl"] .subline,
+  .sheet[dir="rtl"] .notice,
+  .sheet[dir="rtl"] .toc,
+  .sheet[dir="rtl"] .part-lede,
+  .sheet[dir="rtl"] footer {
+    font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", "Arial Hebrew", Georgia, serif;
+  }
+
+  .langbar {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    padding: 12px 0;
+    background: var(--paper);
+    z-index: 5;
+  }
+  .langbar button {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .langbar button[aria-pressed="true"] {
+    background: var(--accent-wash);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .langbar button:focus-visible, .toc a:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .eyebrow {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin: 0 0 10px;
+  }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; }
+
+  h1 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: clamp(30px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    margin: 0 0 8px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .subline {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin: 0 0 36px;
+  }
+
+  .notice {
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 40px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--notice-ink);
+  }
+  .notice p { margin: 0; }
+
+  .lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 44px; }
+
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 .num {
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  p { margin: 0 0 14px; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  a { color: var(--accent-ink); }
+
+  .part {
+    margin: 56px 0 30px;
+    padding-top: 36px;
+    border-top: 3px solid var(--accent);
+  }
+  .part .eyebrow { margin-bottom: 6px; }
+  .part h1 { font-size: clamp(22px, 4vw, 28px); margin-bottom: 4px; }
+
+  .part-lede {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a { color: var(--ink-faint); text-decoration: none; }
+  .toc a:hover { color: var(--accent-ink); }
+</style>
+</head>
+<body>
+<div class="langbar">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="he" aria-pressed="false">עברית</button>
+</div>
+<div class="sheet" data-pane="en">
+  <p class="eyebrow"><a href="/">Home</a></p>
+  <h1>Terms &amp; Conditions</h1>
+  <p class="subline">Last updated August 26, 2026 · version 2026-08-26</p>
+  <div class="notice"><p>This describes what Brainrot Go actually does, checked against the code on 26 August 2026. The same text is shown inside the app, and it is the version players accept there.</p></div>
+  <ul class="toc">
+      <li><a href="#en-s1">1. Accepting these terms</a></li>
+      <li><a href="#en-s2">2. Who can play</a></li>
+      <li><a href="#en-s3">3. The game is still being built</a></li>
+      <li><a href="#en-s4">4. Your account</a></li>
+      <li><a href="#en-s5">5. Coins, items and creatures</a></li>
+      <li><a href="#en-s6">6. Playing fairly</a></li>
+      <li><a href="#en-s7">7. Other players, and reporting problems</a></li>
+      <li><a href="#en-s8">8. Playing safely</a></li>
+      <li><a href="#en-s9">9. Our content</a></li>
+      <li><a href="#en-s10">10. Disclaimers and liability</a></li>
+      <li><a href="#en-s11">11. Ending your access</a></li>
+      <li><a href="#en-s12">12. Governing law</a></li>
+      <li><a href="#en-s13">13. Changes to these terms</a></li>
+      <li><a href="#en-s14">14. Contact</a></li>
+      <li><a href="#en-s15">15. Language versions</a></li>
+  </ul>
+    <section id="en-s1">
+      <h2><span class="num">1</span> Accepting these terms</h2>
+      <p>By installing or using Brainrot Go you agree to these Terms and to the Privacy Policy. If you do not agree, please do not use the app.</p>
+      <p>Brainrot Go is made by Shmock Studios.</p>
+    </section>
+    <section id="en-s2">
+      <h2><span class="num">2</span> Who can play</h2>
+      <p>You must be at least 13 years old to create your own account. Anyone can play as a guest.</p>
+      <p>A parent or guardian may create a supervised account for a child under 13, as described in the Privacy Policy. In doing so they confirm that they are the child's parent or guardian and accept these Terms on the child's behalf.</p>
+      <p>If you are under 18 you should have a parent or guardian's permission before playing. The game asks you to walk around outside using your real location, which is something a parent may reasonably want to know about.</p>
+    </section>
+    <section id="en-s3">
+      <h2><span class="num">3</span> The game is still being built</h2>
+      <p>Brainrot Go is in open testing. That has real consequences which you are agreeing to.</p>
+      <p>Features may be broken, incomplete or missing outright — several are, on purpose.</p>
+      <p>Your save data — creatures, coins, items, progress — may be reset, wiped or lost without notice, if we need to change how the game works or to fix something that requires it. We avoid this where we reasonably can, but we cannot promise it will not happen.</p>
+      <p>The game may be unavailable, taken down or discontinued at any time.</p>
+      <p>We may use feedback, bug reports and gameplay data arising from your use of the game to improve it, with no obligation to compensate you.</p>
+    </section>
+    <section id="en-s4">
+      <h2><span class="num">4</span> Your account</h2>
+      <p>You can play as a guest, or link an email address and password. You are responsible for keeping your password to yourself and for what happens under your account. Do not impersonate anyone, and do not create an account for anyone but yourself — except a parent creating a supervised account for their own child.</p>
+      <p>A guest account is not backed up. If you uninstall the app, lose the phone, or stop playing for long enough to be purged, that progress is gone and cannot be restored. Linking an email address is the only protection against this.</p>
+    </section>
+    <section id="en-s5">
+      <h2><span class="num">5</span> Coins, items and creatures</h2>
+      <p>Everything you collect in Brainrot Go — coins, creatures, items, skins — is part of the game and has no real-world monetary value. It cannot be sold, exchanged or redeemed for real money or for anything outside the game, other than through the game's own trading and Market features with other players.</p>
+      <p>There are currently no real-money purchases in Brainrot Go. Coins are earned by playing. If in-app purchases are added later, these Terms will be updated first.</p>
+      <p>Rewarded video ads are optional. Watching one is always a choice, and anything obtainable through an ad is also obtainable by playing.</p>
+      <p>We may adjust, rebalance or reset any in-game value at any time during testing, including amounts you already hold.</p>
+    </section>
+    <section id="en-s6">
+      <h2><span class="num">6</span> Playing fairly</h2>
+      <p>Play fair. Specifically, do not do any of the following.</p>
+      <p>Do not spoof or fake your GPS location to reach creatures you could not reach for real.</p>
+      <p>Do not exploit bugs or glitches for an advantage. Report them to us instead — that is what a test is for.</p>
+      <p>Do not use automation, bots or scripts to play on your behalf.</p>
+      <p>Do not harass, impersonate or abuse other players through your display name, friend requests, gifts or trades.</p>
+      <p>Do not attempt to access another player's account or any data you are not meant to see.</p>
+      <p>Do not interfere with the game's servers, or try to obtain rewards you did not earn.</p>
+      <p>We may suspend or remove access for anyone who breaks these rules.</p>
+    </section>
+    <section id="en-s7">
+      <h2><span class="num">7</span> Other players, and reporting problems</h2>
+      <p>Brainrot Go has no chat. The only thing you can write that another player sees is your display name, which is filtered before it is accepted.</p>
+      <p>You can decline a friend request, and remove a friend at any time, from the Friends screen.</p>
+      <p>Removing someone does not currently prevent them from sending a new friend request, and there is no in-app report or block button yet. Until there is, please report an abusive display name or any other problem to gckgamedev@gmail.com, with the player's friend code if you have it, and we will act on it.</p>
+    </section>
+    <section id="en-s8">
+      <h2><span class="num">8</span> Playing safely</h2>
+      <p>Brainrot Go asks you to walk around in the real world, and that comes with real-world responsibility.</p>
+      <p>Never play while driving. The game watches your speed and locks itself when it detects you moving at driving speed. Do not try to work around that while you are behind the wheel.</p>
+      <p>Pay attention to your surroundings. Traffic, terrain, private property and your own safety always come before a catch. Do not trespass to reach anything the game shows you. Play in public, well-lit areas where you can, and use your judgement about whether walking to a particular pin actually makes sense.</p>
+      <p>Places shown in the game are drawn from public map data. Their appearance in the game is not permission to enter them, and is not a claim that they are safe.</p>
+    </section>
+    <section id="en-s9">
+      <h2><span class="num">9</span> Our content</h2>
+      <p>Brainrot Go — its name, characters, art, code and content — belongs to Shmock Studios or its licensors. Playing does not give you any ownership of it, or any right to copy, redistribute or use it outside the game. Feedback you send us may be used by us freely, with no obligation back to you.</p>
+      <p>Map data is provided by Mapbox and by OpenStreetMap contributors.</p>
+    </section>
+    <section id="en-s10">
+      <h2><span class="num">10</span> Disclaimers and liability</h2>
+      <p>Brainrot Go is provided "as is", without warranties of any kind, express or implied, including that it will be uninterrupted, error-free or fit for a particular purpose.</p>
+      <p>To the fullest extent the law allows, Shmock Studios is not liable for any indirect, incidental or consequential damages arising from your use of the game, including lost data or lost progress.</p>
+      <p>Nothing here limits liability that cannot legally be limited, including for death or personal injury caused by negligence, or for gross negligence or wilful misconduct.</p>
+    </section>
+    <section id="en-s11">
+      <h2><span class="num">11</span> Ending your access</h2>
+      <p>You can stop playing and uninstall the app whenever you want. See the Privacy Policy for how to delete your account and its data.</p>
+      <p>We may end your access at any time, including if you break the rules above, or if we discontinue the game.</p>
+    </section>
+    <section id="en-s12">
+      <h2><span class="num">12</span> Governing law</h2>
+      <p>These Terms are governed by the laws of the State of Israel, without regard to conflict-of-law rules.</p>
+      <p>Nothing in this section removes any protection you have under the mandatory consumer-protection law of the country you live in.</p>
+    </section>
+    <section id="en-s13">
+      <h2><span class="num">13</span> Changes to these terms</h2>
+      <p>If we make a material change we will update the date and version shown with these Terms, and the app will ask you to accept the new version. Continuing to use the app after that means you accept it.</p>
+    </section>
+    <section id="en-s14">
+      <h2><span class="num">14</span> Contact</h2>
+      <p>Questions about these Terms: gckgamedev@gmail.com</p>
+    </section>
+    <section id="en-s15">
+      <h2><span class="num">15</span> Language versions</h2>
+      <p>These Terms are available in English and in Hebrew. If the two versions differ, the English version is the reference text. That does not remove any right you have under the consumer-protection law of the country you live in.</p>
+    </section>
+  <footer>
+    <p><a href="/privacy/">Privacy Policy</a></p>
+    <p>Questions: <a href="mailto:gckgamedev@gmail.com">gckgamedev@gmail.com</a></p>
+    <p>Brainrot Go — Shmock Studios</p>
+  </footer>
+</div>
+<div class="sheet" data-pane="he" dir="rtl" hidden>
+  <p class="eyebrow"><a href="/">דף הבית</a></p>
+  <h1>תנאים והגבלות</h1>
+  <p class="subline">עודכן לאחרונה ב־26 באוגוסט 2026 · גרסה 2026-08-26</p>
+  <div class="notice"><p>המסמך הזה מתאר מה בריינרוט גו באמת עושה, בבדיקה מול הקוד בתאריך 26 באוגוסט 2026. אותו נוסח מוצג בתוך האפליקציה, וזו הגרסה שהשחקנים מאשרים שם.</p></div>
+  <ul class="toc">
+      <li><a href="#he-s1">1. קבלת התנאים</a></li>
+      <li><a href="#he-s2">2. מי יכול לשחק</a></li>
+      <li><a href="#he-s3">3. המשחק עדיין בבנייה</a></li>
+      <li><a href="#he-s4">4. החשבון שלכם</a></li>
+      <li><a href="#he-s5">5. מטבעות, פריטים ויצורים</a></li>
+      <li><a href="#he-s6">6. משחק הוגן</a></li>
+      <li><a href="#he-s7">7. שחקנים אחרים, ודיווח על בעיות</a></li>
+      <li><a href="#he-s8">8. משחק בטוח</a></li>
+      <li><a href="#he-s9">9. התוכן שלנו</a></li>
+      <li><a href="#he-s10">10. הגבלת אחריות</a></li>
+      <li><a href="#he-s11">11. סיום הגישה שלכם</a></li>
+      <li><a href="#he-s12">12. הדין החל</a></li>
+      <li><a href="#he-s13">13. שינויים בתנאים האלה</a></li>
+      <li><a href="#he-s14">14. יצירת קשר</a></li>
+      <li><a href="#he-s15">15. גרסת השפה</a></li>
+  </ul>
+    <section id="he-s1">
+      <h2><span class="num">1</span> קבלת התנאים</h2>
+      <p>בהתקנת בריינרוט גו או בשימוש בו אתם מסכימים לתנאים האלה ולמדיניות הפרטיות. אם אינכם מסכימים, אנא אל תשתמשו באפליקציה.</p>
+      <p>בריינרוט גו נוצר על ידי Shmock Studios.</p>
+    </section>
+    <section id="he-s2">
+      <h2><span class="num">2</span> מי יכול לשחק</h2>
+      <p>אתם צריכים להיות בני 13 לפחות כדי ליצור חשבון משלכם. כל אחד יכול לשחק כאורח.</p>
+      <p>הורה או אפוטרופוס רשאי ליצור חשבון בפיקוח עבור ילד מתחת לגיל 13, כפי שמתואר במדיניות הפרטיות. בעשותו כן הוא מאשר שהוא ההורה או האפוטרופוס של הילד ומקבל את התנאים האלה בשמו.</p>
+      <p>אם אתם מתחת לגיל 18, כדאי שתקבלו רשות מהורה או אפוטרופוס לפני שאתם משחקים. המשחק מבקש מכם ללכת בחוץ תוך שימוש במיקום האמיתי שלכם, וזה משהו שהורה עשוי לרצות לדעת עליו.</p>
+    </section>
+    <section id="he-s3">
+      <h2><span class="num">3</span> המשחק עדיין בבנייה</h2>
+      <p>בריינרוט גו נמצא בבדיקה פתוחה. לזה יש השלכות אמיתיות שאתם מסכימים להן.</p>
+      <p>תכונות עשויות להיות שבורות, חלקיות או חסרות לגמרי — וכמה מהן אכן כאלה, בכוונה.</p>
+      <p>נתוני השמירה שלכם — יצורים, מטבעות, פריטים, התקדמות — עלולים להתאפס, להימחק או ללכת לאיבוד בלי הודעה מוקדמת, אם נצטרך לשנות את אופן פעולת המשחק או לתקן משהו שמחייב זאת. אנחנו נמנעים מזה במידה סבירה, אבל איננו יכולים להבטיח שזה לא יקרה.</p>
+      <p>המשחק עלול להיות לא זמין, לרדת מהאוויר או להיסגר בכל רגע.</p>
+      <p>אנחנו עשויים להשתמש במשוב, בדיווחי תקלות ובנתוני משחק שנובעים מהשימוש שלכם כדי לשפר את המשחק, ללא כל חובת תמורה כלפיכם.</p>
+    </section>
+    <section id="he-s4">
+      <h2><span class="num">4</span> החשבון שלכם</h2>
+      <p>אתם יכולים לשחק כאורחים, או לקשר כתובת אימייל וסיסמה. אתם אחראים לשמור את הסיסמה שלכם לעצמכם ולמה שקורה תחת החשבון שלכם. אל תתחזו לאף אחד, ואל תיצרו חשבון עבור אף אחד מלבד עצמכם — למעט הורה שיוצר חשבון בפיקוח עבור ילדו שלו.</p>
+      <p>חשבון אורח אינו מגובה. אם תסירו את האפליקציה, תאבדו את הטלפון, או תפסיקו לשחק לזמן ארוך מספיק כדי שהחשבון יימחק — ההתקדמות הזו אבודה ולא ניתנת לשחזור. קישור כתובת אימייל הוא ההגנה היחידה מפני זה.</p>
+    </section>
+    <section id="he-s5">
+      <h2><span class="num">5</span> מטבעות, פריטים ויצורים</h2>
+      <p>כל מה שאתם אוספים בבריינרוט גו — מטבעות, יצורים, פריטים, סקינים — הוא חלק מהמשחק ואין לו כל ערך כספי בעולם האמיתי. אי אפשר למכור אותו, להחליף אותו או לפדות אותו תמורת כסף אמיתי או תמורת כל דבר מחוץ למשחק, למעט באמצעות מנגנוני ההחלפה והשוק של המשחק עצמו מול שחקנים אחרים.</p>
+      <p>כרגע אין בבריינרוט גו רכישות בכסף אמיתי. מטבעות מרוויחים על ידי משחק. אם יתווספו רכישות בתוך האפליקציה בעתיד, התנאים האלה יעודכנו לפני כן.</p>
+      <p>פרסומות וידאו מתוגמלות הן רשות. הצפייה בהן היא תמיד בחירה, וכל מה שאפשר לקבל דרך פרסומת אפשר לקבל גם על ידי משחק.</p>
+      <p>אנחנו רשאים לשנות, לאזן מחדש או לאפס כל ערך במשחק בכל רגע במהלך הבדיקות, לרבות כמויות שכבר יש ברשותכם.</p>
+    </section>
+    <section id="he-s6">
+      <h2><span class="num">6</span> משחק הוגן</h2>
+      <p>שחקו הוגן. באופן ספציפי, אל תעשו את הדברים הבאים.</p>
+      <p>אל תזייפו את מיקום ה־GPS שלכם כדי להגיע ליצורים שלא הייתם יכולים להגיע אליהם באמת.</p>
+      <p>אל תנצלו תקלות או באגים לטובתכם. דווחו לנו עליהם במקום — בשביל זה קיימת בדיקה.</p>
+      <p>אל תשתמשו באוטומציה, בבוטים או בסקריפטים שישחקו במקומכם.</p>
+      <p>אל תטרידו, תתחזו או תתעללו בשחקנים אחרים באמצעות שם התצוגה שלכם, בקשות חברות, מתנות או החלפות.</p>
+      <p>אל תנסו לגשת לחשבון של שחקן אחר או לנתונים שאינכם אמורים לראות.</p>
+      <p>אל תפריעו לשרתי המשחק, ואל תנסו להשיג תגמולים שלא הרווחתם.</p>
+      <p>אנחנו רשאים להשעות או להסיר גישה מכל מי שמפר את הכללים האלה.</p>
+    </section>
+    <section id="he-s7">
+      <h2><span class="num">7</span> שחקנים אחרים, ודיווח על בעיות</h2>
+      <p>בבריינרוט גו אין צ׳אט. הדבר היחיד שאתם יכולים לכתוב ושחקן אחר רואה הוא שם התצוגה שלכם, שעובר סינון לפני שהוא מתקבל.</p>
+      <p>אתם יכולים לדחות בקשת חברות, ולהסיר חבר בכל רגע, ממסך החברים.</p>
+      <p>הסרת מישהו אינה מונעת ממנו כרגע לשלוח בקשת חברות חדשה, ואין עדיין כפתור דיווח או חסימה בתוך האפליקציה. עד שיהיה, אנא דווחו על שם תצוגה פוגעני או על כל בעיה אחרת לכתובת gckgamedev@gmail.com, בצירוף קוד החבר של השחקן אם יש לכם אותו, ואנחנו נטפל בזה.</p>
+    </section>
+    <section id="he-s8">
+      <h2><span class="num">8</span> משחק בטוח</h2>
+      <p>בריינרוט גו מבקש מכם ללכת בעולם האמיתי, ולזה נלווית אחריות אמיתית.</p>
+      <p>לעולם אל תשחקו בזמן נהיגה. המשחק עוקב אחרי המהירות שלכם ונועל את עצמו כשהוא מזהה שאתם נעים במהירות נהיגה. אל תנסו לעקוף את זה כשאתם מאחורי ההגה.</p>
+      <p>שימו לב לסביבה שלכם. תנועה, שטח, רכוש פרטי והבטיחות שלכם קודמים תמיד לתפיסה. אל תיכנסו לשטח פרטי כדי להגיע למשהו שהמשחק מציג. שחקו באזורים ציבוריים ומוארים היטב כשאפשר, והפעילו שיקול דעת אם באמת הגיוני ללכת לנקודה מסוימת.</p>
+      <p>המקומות שמוצגים במשחק נלקחים מנתוני מפה ציבוריים. הופעתם במשחק אינה רשות להיכנס אליהם, ואינה קביעה שהם בטוחים.</p>
+    </section>
+    <section id="he-s9">
+      <h2><span class="num">9</span> התוכן שלנו</h2>
+      <p>בריינרוט גו — שמו, הדמויות, האמנות, הקוד והתוכן שבו — שייך ל־Shmock Studios או למעניקי הרישיון שלה. המשחק אינו מקנה לכם בעלות כלשהי עליו, או זכות להעתיק, להפיץ או להשתמש בו מחוץ למשחק. במשוב שתשלחו לנו נוכל להשתמש באופן חופשי, ללא כל חובה כלפיכם.</p>
+      <p>נתוני המפה מסופקים על ידי Mapbox ועל ידי תורמי OpenStreetMap.</p>
+    </section>
+    <section id="he-s10">
+      <h2><span class="num">10</span> הגבלת אחריות</h2>
+      <p>בריינרוט גו מסופק כמות שהוא ("as is"), ללא אחריות מכל סוג, מפורשת או משתמעת, לרבות אחריות לכך שיפעל ללא הפרעה, ללא שגיאות או שיתאים למטרה מסוימת.</p>
+      <p>במידה המרבית שהחוק מתיר, Shmock Studios אינה אחראית לכל נזק עקיף, מקרי או תוצאתי שנובע מהשימוש שלכם במשחק, לרבות אובדן נתונים או אובדן התקדמות.</p>
+      <p>אין באמור כדי להגביל אחריות שלא ניתן להגבילה על פי דין, לרבות בגין מוות או נזק גוף שנגרמו ברשלנות, או בגין רשלנות חמורה או מעשה מכוון.</p>
+    </section>
+    <section id="he-s11">
+      <h2><span class="num">11</span> סיום הגישה שלכם</h2>
+      <p>אתם יכולים להפסיק לשחק ולהסיר את האפליקציה מתי שתרצו. ראו את מדיניות הפרטיות לגבי מחיקת החשבון והנתונים שלכם.</p>
+      <p>אנחנו רשאים לסיים את הגישה שלכם בכל רגע, לרבות אם הפרתם את הכללים שלמעלה, או אם נפסיק את המשחק.</p>
+    </section>
+    <section id="he-s12">
+      <h2><span class="num">12</span> הדין החל</h2>
+      <p>על התנאים האלה חלים דיני מדינת ישראל, ללא תחולת כללי ברירת הדין שבהם.</p>
+      <p>אין בסעיף זה כדי לגרוע מכל הגנה הנתונה לכם לפי דיני הגנת הצרכן הקוגנטיים של המדינה שבה אתם גרים.</p>
+    </section>
+    <section id="he-s13">
+      <h2><span class="num">13</span> שינויים בתנאים האלה</h2>
+      <p>אם נעשה שינוי מהותי, נעדכן את התאריך ואת מספר הגרסה שמופיעים עם התנאים, והאפליקציה תבקש מכם לאשר את הגרסה החדשה. המשך שימוש באפליקציה אחרי כן משמעו הסכמה לשינוי.</p>
+    </section>
+    <section id="he-s14">
+      <h2><span class="num">14</span> יצירת קשר</h2>
+      <p>שאלות על התנאים האלה: gckgamedev@gmail.com</p>
+    </section>
+    <section id="he-s15">
+      <h2><span class="num">15</span> גרסת השפה</h2>
+      <p>המסמך הזה זמין בעברית ובאנגלית. במקרה של אי־התאמה בין הנוסחים, הנוסח האנגלי הוא נוסח הייחוס. אין בכך כדי לגרוע מזכות כלשהי הנתונה לכם לפי דיני הגנת הצרכן במדינה שבה אתם גרים.</p>
+    </section>
+  <footer>
+    <p><a href="/privacy/">מדיניות פרטיות</a></p>
+    <p>שאלות: <a href="mailto:gckgamedev@gmail.com">gckgamedev@gmail.com</a></p>
+    <p>Brainrot Go — Shmock Studios</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = 'brg-legal-lang';
+  var buttons = document.querySelectorAll('.langbar button');
+  var panes = document.querySelectorAll('[data-pane]');
+  function show(lang) {
+    panes.forEach(function (p) { p.hidden = p.dataset.pane !== lang; });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.lang); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved !== 'en' && saved !== 'he') {
+    saved = (navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en';
+  }
+  show(saved);
+})();
+</script>
+</body>
+</html>

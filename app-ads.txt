@@ -1,0 +1,5 @@
+# Brainrot Go — AdMob app-ads.txt
+# Replace this file with the exact line AdMob gives you at:
+#   AdMob -> Apps -> app-ads.txt
+# It looks like:  google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Until the real line is here, a share of ad demand is suppressed.
